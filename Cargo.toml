@@ -1,0 +1,20 @@
+[package]
+name = "clickhouse-in-rattle"
+version = "0.1.0"
+edition = "2021"
+description = "ClickHouseRT: a columnar OLAP database subset modeled on ClickHouse, written in Rattle's Rust dialect"
+license = "Apache-2.0"
+publish = false
+
+[features]
+# Reserved for Rattle-toolchain-specific std glue. The current sources only
+# use std APIs that exist in both rustc and Rattle.
+rattle = []
+
+[lib]
+name = "clickhouse_rt"
+path = "src/lib.rs"
+
+[[bin]]
+name = "clickhouse-rt"
+path = "src/main.rs"

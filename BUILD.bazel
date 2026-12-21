@@ -1,0 +1,23 @@
+# Rattle build definition for ClickHouseRT.
+#
+# The crate lives in Rattle's Rust dialect: every source file is a plain `.rs`
+# file (crate root `src/lib.rs`), so the same code is checked by `cargo` on any
+# platform and compiled by the Rattle toolchain on x86-64 Linux.
+#
+# Inside a Bazel module that provides `@rattle` (see Rattle's
+# `rattle/tests/outside` example):
+#   bazel build //:clickhouse_rt
+#   bazel build --output_groups=code //:clickhouse_rt_bin
+
+load("@rattle//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "clickhouse_rt",
+    deps = ["@rattle//library/std"],
+)
+
+rattle_binary(
+    name = "clickhouse_rt_bin",
+    deps = [":clickhouse_rt"],
+    crate_features = ["rattle"],
+)
